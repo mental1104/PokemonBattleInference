@@ -2,7 +2,7 @@
 
 ## Mac mini 开发与 Apple 构建
 
-- 在 Mac mini 内置 SSD 的 `~/Developer/PokemonBattleInference` 维护包含 `core/`、`server/`、`web/` 和 `ios/` 的 `codex/monorepo-migration` 分支。工作区使用区分大小写的 APFS 映像，用户登录后挂载，以完整检出固定版本的 common 子模块。开始前核对分支、提交、子模块及工作区改动。NAS 的生产发布工作树按 Homelab 配置保留。
+- 在 Mac mini 内置 SSD 的 `~/Developer/PokemonBattleInference` 维护包含 `core/`、`server/`、`web/` 和 `ios/`。在 `dev` 日常开发，`main` 保存已整合并验证的版本。工作区使用区分大小写的 APFS 映像，用户登录后挂载，以完整检出固定版本的 common 子模块。Makefile 默认使用固定子模块，确需验证其他 common 版本时显式指定 `COMMON_ROOT`，并记录该版本。开始前核对分支、提交、子模块及工作区改动。NAS 的生产发布工作树按 Homelab 配置保留。
 - 遵循 `.codex/skills/pokemonbattleinference-project/SKILL.md` 的验证入口。共用 C++ Core 及 `contracts/c/pbi_core.h`，检查 Go/CGO 和 Swift 桥接。使用原生 Xcode，按 `ios/README.md` 和 `tools/migration/build-apple-core.sh` 分别构建设备和模拟器的静态库，按改动范围运行 Swift 测试及 iPhone、iPad 模拟器验收。在线流程使用独立 Go/PostgreSQL 测试栈和固定样本。签名及真机安装遵循现有授权，当前真机安装暂停。
 - 将构建目录、交付物和测试报告放在内置 SSD，按组件、平台和配置隔离，生成物排除出 Git。并行 Xcode 构建各用独立 DerivedData，同一台设备的安装测试串行执行。保留可复用缓存和必要证据，清理失效的临时产物。
 - 本地跨平台测试按节点可用性执行。macOS 用 Mac mini，Linux 可用 NAS 的隔离环境，Windows 用 Windows 主机。离线节点对应的验收标为未验证，其余工作继续。日常编译和发布镜像构建安排在 Mac mini。

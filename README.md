@@ -2,7 +2,7 @@
 
 宝可梦对战推演与伤害计算 Monorepo：C++20 计算引擎、Go/PostgreSQL 在线服务、SwiftUI 离线客户端，以及保留的 Vue 前端。
 
-迁移在独立分支进行，Go/C++服务已按授权部署到NAS，入口为[宝可梦对战推演](https://pokemon.mental1104.xyz/)。原Python实现和测试保留作为行为参考及兼容入口；Swift和服务端均有全1,350条宝可梦记录的菜单图标，服务端正文存HDD、数据库只存元数据。实际阶段结果、失败记录和人工验收状态以[进度与恢复入口](docs/migration-progress.md)为准，原行为映射见[迁移基线](docs/migration-baseline.md)。
+Go/C++/Swift 重构已纳入 `main`，后续开发使用 `dev`。Go/C++ 服务已按授权部署到 NAS，入口为[宝可梦对战推演](https://pokemon.mental1104.xyz/)。原Python实现和测试保留作为行为参考及兼容入口；Swift和服务端均有全1,350条宝可梦记录的菜单图标，服务端正文存HDD、数据库只存元数据。实际阶段结果、失败记录和人工验收状态以[进度与恢复入口](docs/migration-progress.md)为准，原行为映射见[迁移基线](docs/migration-baseline.md)。
 
 | 用途 | 入口 |
 | --- | --- |
