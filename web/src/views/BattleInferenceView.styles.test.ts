@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
 /** 直接读取 CSS 源文件，避免 Vitest 的 CSS 转换配置把 `?raw` 导入替换为空字符串。 */
 const readStyleSource = (relativePath: string): string => {
-  const sourcePath = decodeURIComponent(new URL(relativePath, import.meta.url).pathname);
+  const sourcePath = fileURLToPath(new URL(relativePath, import.meta.url).href);
   return readFileSync(sourcePath, 'utf8');
 };
 

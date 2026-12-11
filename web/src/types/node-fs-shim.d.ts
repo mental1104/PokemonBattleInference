@@ -13,3 +13,13 @@ declare module 'node:fs' {
    */
   export function readFileSync(path: string, encoding: 'utf8'): string;
 }
+
+declare module 'node:url' {
+  /**
+   * 将样式文件 URL 转为当前平台可读取的路径。
+   *
+   * @param url 由测试模块 URL 解析得到的文件 URL。
+   * @returns 当前系统的文件路径。
+   */
+  export function fileURLToPath(url: string): string;
+}
