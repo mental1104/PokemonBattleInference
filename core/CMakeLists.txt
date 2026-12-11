@@ -44,6 +44,9 @@ if(PBI_BUILD_ABI)
   add_executable(pbi_battle_graph_vectors tests/battle_graph_runner.cpp)
   target_include_directories(pbi_battle_graph_vectors PRIVATE ../contracts/c)
   target_link_libraries(pbi_battle_graph_vectors PRIVATE pbi_abi nlohmann_json::nlohmann_json)
+  # 完整对战图计量仅在显式构建该目标时启用，沿用正式 Core 和 C ABI。
+  add_executable(pbi_full_graph_measure EXCLUDE_FROM_ALL tests/full_graph_measure_runner.cpp)
+  target_link_libraries(pbi_full_graph_measure PRIVATE pbi_abi nlohmann_json::nlohmann_json)
   add_executable(pbi_turn_vectors tests/turn_runner.cpp)
   target_link_libraries(pbi_turn_vectors PRIVATE pbi_abi nlohmann_json::nlohmann_json)
   # 配置差分入口只在进程边界处理 JSON；真实候选算法仍完全属于纯 Core。
