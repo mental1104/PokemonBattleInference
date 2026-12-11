@@ -5,9 +5,9 @@ export PS1 :=
 
 REPO_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
-# --- Common repo resolution (prefer ~/code/common, fallback to ../common) ---
+# 优先沿用个人或相邻的 common；NAS 分类目录中的公共库位于 libs/common。
 PREFERRED_COMMON_ROOT := $(HOME)/code/common
-FALLBACK_COMMON_ROOT := $(abspath $(REPO_ROOT)/../common)
+FALLBACK_COMMON_ROOT := $(if $(wildcard $(REPO_ROOT)/../common),$(abspath $(REPO_ROOT)/../common),$(abspath $(REPO_ROOT)/../../libs/common))
 COMMON_ROOT ?= $(PREFERRED_COMMON_ROOT)
 # Normalize to absolute path for downstream usage
 COMMON_ROOT := $(abspath $(COMMON_ROOT))
