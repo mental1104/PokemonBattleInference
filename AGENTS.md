@@ -1,0 +1,15 @@
+# PokemonBattleInference 工程约定
+
+## Mac mini 开发与 Apple 构建
+
+- 在 Mac mini 内置 SSD 的 `~/Developer/PokemonBattleInference` 维护包含 `core/`、`server/`、`web/` 和 `ios/` 的 `codex/monorepo-migration` 分支。工作区使用区分大小写的 APFS 映像，用户登录后挂载，以完整检出固定版本的 common 子模块。开始前核对分支、提交、子模块及工作区改动。NAS 的生产发布工作树按 Homelab 配置保留。
+- 遵循 `.codex/skills/pokemonbattleinference-project/SKILL.md` 的验证入口。共用 C++ Core 及 `contracts/c/pbi_core.h`，检查 Go/CGO 和 Swift 桥接。使用原生 Xcode，按 `ios/README.md` 和 `tools/migration/build-apple-core.sh` 分别构建设备和模拟器的静态库，按改动范围运行 Swift 测试及 iPhone、iPad 模拟器验收。在线流程使用独立 Go/PostgreSQL 测试栈和固定样本。签名及真机安装遵循现有授权，当前真机安装暂停。
+- 将构建目录、交付物和测试报告放在内置 SSD，按组件、平台和配置隔离，生成物排除出 Git。并行 Xcode 构建各用独立 DerivedData，同一台设备的安装测试串行执行。保留可复用缓存和必要证据，清理失效的临时产物。
+- 本地跨平台测试按节点可用性执行。macOS 用 Mac mini，Linux 可用 NAS 的隔离环境，Windows 用 Windows 主机。离线节点对应的验收标为未验证，其余工作继续。日常编译和发布镜像构建安排在 Mac mini。
+
+## Linux 交叉构建与 NAS 发布
+
+- 在 Mac mini 准备 `linux/amd64` 构建环境，使用 `deploy/Dockerfile.go` 的 `server`、`db-init` 阶段和 `web/Dockerfile`。固定 Go/C++ 工具链、子模块和数据输入。CGO 与 Core 静态库须在相同目标架构和 ABI 下构建。验证实际目标平台、ELF 和相关运行路径。既有 `tools/deploy/build-nas-images.sh` 依赖 NAS 的 BuildKit，仅作原构建流程参考。迁移构建工具时，保留 Dockerfile 所需的工具链输入与来源记录。
+- 在 Mac mini 将 OCI 镜像转换成 NAS Docker 可通过 `docker load` 导入的归档，可使用 `regctl` 保留镜像配置和层。交付时记录源码 HEAD、工作区状态、子模块和工具链版本、目标平台、镜像标识及归档 SHA-256。先用隔离栈核对镜像、API、Core 和任务队列。
+- NAS 负责生产容器、共享 PostgreSQL、知识数据和图片。获授权上线时，校验传输摘要、导入归档并核对平台，经 Homelab 的 `nas-manage.sh` 无构建地更新涉及的服务。按 `docs/nas-deployment.md` 核对当前 Compose、镜像和持久挂载，记录回退镜像与配置，并验收实际运行镜像、后端健康、HTTPS 和受影响的客户端流程。
+- 单独确认数据库迁移、知识数据重导和回退范围。沿用当前独立业务库和已有挂载，保护生产数据与共享基础设施。凭据和用户数据留在主机私有目录。源码归档、开发机迁移及构建验收各自记录，生产变更按部署授权执行。
